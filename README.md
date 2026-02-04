@@ -2,11 +2,11 @@
 
 Implementation and benchmarking of parallel Smith-Waterman algorithm for DNA sequence alignment using Python multiprocessing.
 
-## 🧬 Project Overview
+## Project Overview
 
 This project implements and compares sequential and parallel versions of the Smith-Waterman algorithm, a dynamic programming approach for local sequence alignment. The implementation demonstrates where parallelization provides real speedup and where overhead dominates.
 
-## 📚 Key Features
+## Key Features
 
 - **Sequential Implementation**: Classic Smith-Waterman with traceback
 - **Parallel Anti-Diagonal**: Parallelizes computation along anti-diagonals
@@ -15,7 +15,7 @@ This project implements and compares sequential and parallel versions of the Smi
 - **HPC Integration**: Snakemake workflow for HPC cluster execution
 - **Overhead Analysis**: Detailed study of parallelization costs vs benefits
 
-## 🎓 Academic Context
+## Academic Context
 
 This project was developed as part of the **Architecture et Calcul Parallèle (ACP)** course at:
 - **University**: University of Science and Technology Houari Boumediene (USTHB)
@@ -24,7 +24,7 @@ This project was developed as part of the **Architecture et Calcul Parallèle (A
 - **Author**: Abdeldjallil Lamara
 - **Academic Year**: 2025-2026
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
@@ -57,7 +57,7 @@ See [HPC_SETUP_GUIDE.md](HPC_SETUP_GUIDE.md) for detailed instructions on runnin
 sbatch submit_snakemake.sh
 ```
 
-## 📊 Key Results
+## Key Results
 
 ### Speedup Analysis
 
@@ -67,17 +67,17 @@ sbatch submit_snakemake.sh
 
 ### When to Use Parallel Version
 
-✅ **Use parallel for**:
+**Use parallel for**:
 - Multiple independent sequence alignments
 - Batch processing of alignment pairs
 - Sequences > 1000 bp with many pairs
 
-❌ **Avoid parallel for**:
+**Avoid parallel for**:
 - Single small sequences (< 500 bp)
 - Few alignment pairs
 - When overhead > computation time
 
-## 🏗️ Project Structure
+## Project Structure
 
 ```
 smith-waterman-parallel/
@@ -100,7 +100,7 @@ smith-waterman-parallel/
 └── HPC_SETUP_GUIDE.md           # HPC cluster setup guide
 ```
 
-## 🧪 Algorithm Details
+## Algorithm Details
 
 ### Smith-Waterman Algorithm
 
@@ -131,7 +131,7 @@ H(i,j) = max {
 
 **Solution**: Batch processing - parallelize across multiple independent alignment pairs instead of within a single alignment.
 
-## 📈 Benchmarking
+## Benchmarking
 
 ### Test Configurations
 
@@ -154,7 +154,7 @@ python benchmark_hpc.py
 python batch_benchmark_hpc.py
 ```
 
-## 🔬 Profiling
+## Profiling
 
 The project includes detailed profiling to identify bottlenecks:
 
@@ -167,7 +167,7 @@ Key findings:
 - Traceback: minimal overhead (~1%)
 - Max theoretical speedup: 7.94x (Amdahl's Law with 8 cores)
 
-## 🖥️ HPC Deployment
+## HPC Deployment
 
 ### Snakemake Workflow
 
@@ -186,7 +186,7 @@ The project uses Snakemake for reproducible HPC execution:
 | Profiling | 1 | 2 GB | 10 min |
 | Benchmarks | 8 | 8 GB | 60 min |
 
-## 📝 Dependencies
+## Dependencies
 
 ```
 numpy>=1.21.0
@@ -195,7 +195,7 @@ snakemake>=7.0.0 (for HPC workflow)
 pytest>=7.0.0 (for testing)
 ```
 
-## 🧪 Testing
+## Testing
 
 Run unit tests to verify correctness:
 
@@ -208,13 +208,13 @@ Tests verify:
 - Consistency between sequential and parallel versions
 - Edge cases and boundary conditions
 
-## 📖 Documentation
+## Documentation
 
 - **[HPC_SETUP_GUIDE.md](HPC_SETUP_GUIDE.md)**: Complete guide for HPC cluster deployment
 - **[hpc/README.md](hpc/README.md)**: HPC scripts documentation
 - **Code Comments**: Detailed inline documentation
 
-## 🤝 Contributing
+## Contributing
 
 This is an academic project, but suggestions and improvements are welcome:
 
@@ -223,29 +223,29 @@ This is an academic project, but suggestions and improvements are welcome:
 3. Make your changes
 4. Submit a pull request
 
-## 📄 License
+## License
 
 This project is available under the MIT License. See LICENSE file for details.
 
-## 📧 Contact
+## Contact
 
 **Abdeldjallil Lamara**
 - University: USTHB
 - Faculty: Artificial Intelligence and Data Science
 - Speciality: Bioinformatics
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - **Professor M. Mehdi** - Course instructor
 - **USTHB** - University of Science and Technology Houari Boumediene
 - **CERIST** - Ibn Badis HPC Cluster access
 
-## 📚 References
+## References
 
 1. Smith, T.F., Waterman, M.S. (1981). "Identification of common molecular subsequences". Journal of Molecular Biology, 147(1):195-197.
 2. Amdahl, G.M. (1967). "Validity of the single processor approach to achieving large scale computing capabilities". AFIPS Conference Proceedings, 30:483-485.
 
-## 🔗 Related Resources
+## Related Resources
 
 - [Smith-Waterman Algorithm - Wikipedia](https://en.wikipedia.org/wiki/Smith%E2%80%93Waterman_algorithm)
 - [Python Multiprocessing Documentation](https://docs.python.org/3/library/multiprocessing.html)
